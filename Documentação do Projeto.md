@@ -532,19 +532,37 @@ O mapa do site e as telas estão em [Protótipo.md](Prot%C3%B3tipo.md).
 ## 6. Considerações finais
 
 ### 6.1 Principais desafios
-> *A ser preenchido.*
+
+- **Delimitar o escopo.** O tema permitia muita coisa (estatísticas, integração com a API da Riot, chat), e foi preciso decidir o que ficava de fora para o projeto ser viável.
+- **Modelar regras que mudam conforme o contexto.** O treino (24 rounds por mapa) e a partida oficial (13 rounds com 2 de diferença) têm pontuações diferentes, o que gerou as regras RN07 e RN08.
+- **Manter a rastreabilidade.** Ao enxugar os requisitos, foi necessário revisar a numeração e as referências em todos os documentos.
 
 ### 6.2 Aprendizados (integração entre análise e projeto)
-> *A ser preenchido.*
+
+- Requisitos bem escritos facilitam os casos de uso: cada requisito funcional virou pelo menos um caso de uso, e as regras de negócio apareceram nos fluxos alternativos.
+- O modelo conceitual mostra o que existe no domínio, e o modelo de domínio acrescenta tipos, métodos e navegabilidade. As relações muitos-para-muitos viraram classes de associação.
+- A máquina de estados do treino ajudou a validar as regras: quem pode cancelar, quando o resultado pode ser registrado e o que acontece com um convite sem resposta.
+- O protótipo deixou visíveis as validações que já estavam nas regras de negócio, como o conflito de horário e a soma do placar.
 
 ### 6.3 Melhorias futuras
-> *A ser preenchido.*
+
+- Notificações por e-mail e Discord para convites, cancelamentos e lembretes de treino.
+- Estatísticas de desempenho por mapa e por composição.
+- Chaveamento e organização de campeonatos.
+- Versão mobile.
 
 ---
 
 ## 7. Referências
 
-- **Ferramenta dos diagramas:** PlantUML, por meio do editor online PlantText (planttext.com)
-- **Ferramenta do protótipo:** *a definir*
-- **Uso de IA:** *a preencher*
-- **Bibliografia:** *a preencher*
+- **Ferramenta dos diagramas:** PlantUML, por meio do editor online PlantText (planttext.com), e Graphviz
+- **Ferramenta do protótipo:** telas feitas em HTML e CSS e renderizadas com Chromium; mapa do site feito com Graphviz
+- **Uso de IA:** utilizado o Claude (Anthropic) como ferramenta de apoio para organizar e formatar textos e requisitos.
+- **Bibliografia:**
+  - Material e modelos da disciplina de Análise e Projeto de Sistemas (Prof. Mateus de Freitas Invernisi, Google Classroom).
+  - LARMAN, Craig. *Utilizando UML e Padrões: uma introdução à análise e ao projeto orientados a objetos e ao Processo Unificado*. 3. ed. Porto Alegre: Bookman, 2007.
+  - FOWLER, Martin. *UML Essencial: um breve guia para a linguagem-padrão de modelagem de objetos*. 3. ed. Porto Alegre: Bookman, 2005.
+  - SOMMERVILLE, Ian. *Engenharia de Software*. 9. ed. São Paulo: Pearson, 2011.
+  - RIOT GAMES. *VALORANT*. Regras e funcionamento do jogo (agentes, mapas e modos de jogo).
+  - Documentação do PlantUML (plantuml.com).
+
