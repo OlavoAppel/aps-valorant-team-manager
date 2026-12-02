@@ -70,6 +70,24 @@ Voltar para a [Documentação do Projeto](Documenta%C3%A7%C3%A3o%20do%20Projeto.
 
 ---
 
-## 4. Segundo diagrama UML
+## 4. Segundo diagrama UML: máquina de estados do treino
 
-> *A ser preenchido*
+![Diagrama de máquina de estados do Treino](imagens/diagrama-maquina-estados-treino.png)
+
+*Figura 4 – Máquina de estados da entidade Treino.*
+
+**Por que este diagrama:** o treino é a entidade com o ciclo de vida mais rico do sistema. Ele nasce de um convite, depende da resposta do time adversário, pode ser cancelado e só recebe resultado depois de acontecer. O diagrama mostra de forma única essas regras, que nos casos de uso aparecem espalhadas (UC06, UC07, UC09 e UC14). Os estados correspondem à enumeração `StatusEvento` do modelo de domínio.
+
+| Estado de origem | Evento | Condição | Ação | Estado de destino |
+|------------------|--------|----------|------|-------------------|
+| (início) | `agendarTreino()` (UC06) | Data futura e sem conflito de horário (RN04, RN05) | Envia o convite ao time adversário | Aguardando resposta |
+| Aguardando resposta | `aceitar()` (UC07) | Feito pelo manager do time convidado | Notifica treinador e jogadores | Confirmado |
+| Aguardando resposta | `recusar(motivo)` (UC07) | — | Notifica o treinador | Recusado |
+| Aguardando resposta | `cancelar()` (UC14) | Treino ainda não ocorreu | Notifica adversário e jogadores | Cancelado |
+| Aguardando resposta | (passagem do tempo) | A data do treino passou sem resposta | Convite deixa de poder ser aceito | Cancelado |
+| Confirmado | `cancelar()` (UC14) | Treino ainda não ocorreu | Notifica adversário e jogadores | Cancelado |
+| Confirmado | `registrarResultado()` (UC09) | Após a data e o horário; placar válido (RN07) | Registra placar e observações | Realizado |
+
+- **Estados finais:** Recusado, Cancelado e Realizado. Um treino realizado passa a compor o histórico (UC13).
+- **Presença (UC08):** só pode ser respondida enquanto o treino está Confirmado.
+- **Convite expirado (UC07, fluxo A3):** é tratado como Cancelado, para não criar um estado a mais.
