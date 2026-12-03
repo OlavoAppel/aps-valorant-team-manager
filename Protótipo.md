@@ -1,4 +1,5 @@
 # Protótipo — Valorant Team Manager (VTM)
+> **Versão funcional:** o protótipo navegável (HTML, CSS e JavaScript puro, com dados no LocalStorage) está disponível em [olavoappel.github.io/aps-valorant-team-manager/prototipo](https://olavoappel.github.io/aps-valorant-team-manager/prototipo/). Alguns recursos são simulados por limitação de tempo.
 
 Voltar para a [Documentação do Projeto](Documenta%C3%A7%C3%A3o%20do%20Projeto.md).
 
